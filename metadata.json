@@ -1,0 +1,6 @@
+{
+  "name": "Optima Saúde",
+  "description": "Conheça a Optima Saúde. Fale com nossa equipe pelo WhatsApp, acesse nosso site oficial e encontre nossa clínica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

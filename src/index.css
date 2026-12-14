@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --optima-wine: #651937;
+    --optima-marsala: #8d2f53;
+    --optima-sage: #90abab;
+    --optima-deep-wine: #380d20;
+    --optima-mid-wine: #50132d;
+    --optima-rose: #d8b3c2;
+    --optima-deep-sage: #567777;
+    --optima-soft-sage: #d9e5e3;
+    --optima-rosy-white: #f9f5f6;
+    --optima-white: #ffffff;
+  }
+
+  html {
+    background-color: #380d20;
+    color: #f9f5f6;
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: linear-gradient(
+      160deg,
+      #651937 0%,
+      #8d2f53 30%,
+      #651937 65%,
+      #380d20 100%
+    );
+    background-attachment: fixed;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-ui {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ============================================================================
+   CONTINUOUS SHARED INSTITUTIONAL BACKGROUND & AURORA
+   ============================================================================ */
+.optima-canvas-bg {
+  background: linear-gradient(
+    160deg,
+    #651937 0%,
+    #8d2f53 30%,
+    #651937 65%,
+    #380d20 100%
+  );
+}
+
+@keyframes auroraFloatA {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.08);
+    opacity: 0.72;
+  }
+}
+
+@keyframes auroraFloatB {
+  0%,
+  100% {
+    transform: translate3d(4%, 2%, 0) scale(1.04);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(0.96);
+    opacity: 0.52;
+  }
+}
+
+@keyframes bokehDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.12);
+    opacity: 0.45;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-135%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  38% {
+    transform: translate3d(235%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(235%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.aurora-layer-marsala {
+  animation: auroraFloatA 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.aurora-layer-sage {
+  animation: auroraFloatB 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.bokeh-orb {
+  animation: bokehDrift 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.shimmer-sweep-primary {
+  animation: shimmerSweep 6.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.shimmer-sweep-subtle {
+  animation: shimmerSweep 9.5s cubic-bezier(0.22, 1, 0.36, 1) 2.2s infinite;
+  will-change: transform, opacity;
+}
+
+/* ============================================================================
+   HERO PHOTOGRAPH PROGRESSIVE TRANSPARENCY MASK (NON-NEGOTIABLE SEAMLESS BLEND)
+   ============================================================================ */
+.hero-photo-mask {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 28%,
+    rgba(0, 0, 0, 0.94) 40%,
+    rgba(0, 0, 0, 0.74) 54%,
+    rgba(0, 0, 0, 0.44) 68%,
+    rgba(0, 0, 0, 0.16) 80%,
+    rgba(0, 0, 0, 0.03) 89%,
+    transparent 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 28%,
+    rgba(0, 0, 0, 0.94) 40%,
+    rgba(0, 0, 0, 0.74) 54%,
+    rgba(0, 0, 0, 0.44) 68%,
+    rgba(0, 0, 0, 0.16) 80%,
+    rgba(0, 0, 0, 0.03) 89%,
+    transparent 95%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/* On desktop/wider screens, also feather horizontal edges so the facade photo
+   melts seamlessly into the full-viewport burgundy & sage aurora stage */
+@media (min-width: 640px) {
+  .hero-photo-lateral-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.6) 6%,
+      #000 16%,
+      #000 84%,
+      rgba(0, 0, 0, 0.6) 94%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.6) 6%,
+      #000 16%,
+      #000 84%,
+      rgba(0, 0, 0, 0.6) 94%,
+      transparent 100%
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+
+/* ============================================================================
+   ADVANCED LIQUID GLASS & CHROMA GLASS SURFACES
+   ============================================================================ */
+.glass-surface-base {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    filter 220ms ease;
+}
+
+/* 1. Sage Green Liquid Glass (Primary WhatsApp CTA) */
+.glass-sage-primary {
+  background: linear-gradient(
+    135deg,
+    rgba(217, 229, 227, 0.94) 0%,
+    rgba(144, 171, 171, 0.88) 52%,
+    rgba(121, 152, 152, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    0 18px 42px -12px rgba(24, 5, 13, 0.65),
+    0 6px 20px -4px rgba(144, 171, 171, 0.36),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(56, 13, 32, 0.18),
+    inset 0 0 24px rgba(255, 255, 255, 0.25);
+}
+
+.glass-sage-primary:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 22px 48px -10px rgba(24, 5, 13, 0.72),
+    0 10px 28px -4px rgba(144, 171, 171, 0.48),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(56, 13, 32, 0.22),
+    inset 0 0 30px rgba(255, 255, 255, 0.36);
+}
+
+/* 2. Advanced Marsala Chroma Glass (Official Site) */
+.glass-marsala-chroma {
+  background: linear-gradient(
+    135deg,
+    rgba(141, 47, 83, 0.58) 0%,
+    rgba(101, 25, 55, 0.52) 55%,
+    rgba(86, 119, 119, 0.26) 100%
+  );
+  border: 1px solid rgba(217, 229, 227, 0.28);
+  box-shadow:
+    0 16px 36px -12px rgba(20, 4, 11, 0.62),
+    0 2px 12px -2px rgba(144, 171, 171, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(56, 13, 32, 0.4),
+    inset 0 0 28px rgba(141, 47, 83, 0.28);
+}
+
+.glass-marsala-chroma:hover {
+  border-color: rgba(217, 229, 227, 0.48);
+  box-shadow:
+    0 20px 42px -10px rgba(20, 4, 11, 0.72),
+    0 4px 18px -2px rgba(144, 171, 171, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(56, 13, 32, 0.45),
+    inset 0 0 36px rgba(144, 171, 171, 0.16);
+}
+
+/* 3. Burgundy Liquid Glass (Location) */
+.glass-burgundy-smoked {
+  background: linear-gradient(
+    135deg,
+    rgba(80, 19, 45, 0.66) 0%,
+    rgba(56, 13, 32, 0.72) 60%,
+    rgba(101, 25, 55, 0.56) 100%
+  );
+  border: 1px solid rgba(144, 171, 171, 0.32);
+  box-shadow:
+    0 16px 36px -12px rgba(16, 3, 9, 0.68),
+    0 2px 10px -2px rgba(144, 171, 171, 0.12),
+    inset 0 1px 0 rgba(217, 229, 227, 0.28),
+    inset 0 -1px 0 rgba(24, 4, 13, 0.52),
+    inset 0 0 24px rgba(144, 171, 171, 0.08);
+}
+
+.glass-burgundy-smoked:hover {
+  border-color: rgba(144, 171, 171, 0.55);
+  box-shadow:
+    0 20px 42px -10px rgba(16, 3, 9, 0.76),
+    0 4px 16px -2px rgba(144, 171, 171, 0.22),
+    inset 0 1.5px 0 rgba(217, 229, 227, 0.42),
+    inset 0 -1px 0 rgba(24, 4, 13, 0.55),
+    inset 0 0 32px rgba(144, 171, 171, 0.14);
+}
+
+/* 4. Skale Marketing Frosted Rim Liquid Glass Card
+   Preserves 100% legibility of Skale's original red icon + pure white wordmark
+   without altering the logo file colors, framed by a frosted white-sage rim */
+.glass-skale-signature {
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(56, 13, 32, 0.72) 28%,
+    rgba(26, 7, 16, 0.84) 68%,
+    rgba(86, 119, 119, 0.34) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    0 20px 44px -14px rgba(16, 3, 9, 0.76),
+    0 4px 18px -4px rgba(217, 229, 227, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(144, 171, 171, 0.24),
+    inset 0 0 32px rgba(255, 255, 255, 0.08);
+}
+
+.glass-skale-signature:hover {
+  border-color: rgba(255, 255, 255, 0.56);
+  box-shadow:
+    0 24px 50px -12px rgba(16, 3, 9, 0.84),
+    0 6px 24px -4px rgba(217, 229, 227, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(144, 171, 171, 0.34),
+    inset 0 0 38px rgba(255, 255, 255, 0.12);
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-sage-primary {
+    background: linear-gradient(135deg, #d9e5e3 0%, #90abab 100%);
+  }
+  .glass-marsala-chroma {
+    background: linear-gradient(135deg, rgba(141, 47, 83, 0.94) 0%, rgba(101, 25, 55, 0.96) 100%);
+  }
+  .glass-burgundy-smoked {
+    background: linear-gradient(135deg, rgba(80, 19, 45, 0.95) 0%, rgba(56, 13, 32, 0.97) 100%);
+  }
+  .glass-skale-signature {
+    background: linear-gradient(130deg, #4b152d 0%, #240815 65%, #374c4c 100%);
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-layer-marsala,
+  .aurora-layer-sage,
+  .bokeh-orb,
+  .shimmer-sweep-primary,
+  .shimmer-sweep-subtle {
+    animation: none !important;
+  }
+}
